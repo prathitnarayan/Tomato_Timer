@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="../../releases/latest/download/TomatoTimer.dmg"><b>⬇ Download for macOS</b></a>
-  &nbsp;·&nbsp; macOS 14 Sonoma or later &nbsp;·&nbsp; Apple Silicon and Intel &nbsp;·&nbsp; Free
+  &nbsp;·&nbsp;
 </p>
 
 <p align="center">
