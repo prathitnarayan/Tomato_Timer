@@ -1,0 +1,44 @@
+# Builds the Windows installer and adds it to the same release as the Mac .dmg (see release.yml).
+# Run it by hand to get a build without a release: Actions tab > Release Windows > Run workflow.
+name: Release Windows
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set version
+        shell: bash
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          if [ -n "$TAG" ]; then echo "VERSION=${TAG#v}" >> "$GITHUB_ENV"; fi
+          echo "TT_RELEASES_URL=https://github.com/$GITHUB_REPOSITORY/releases/latest" >> "$GITHUB_ENV"
+
+      - name: Install NSIS
+        run: choco install nsis -y --no-progress
+
+      - name: Test, build and pack
+        run: ./windows/build.ps1
+
+      - name: Keep the build with this run
+        uses: actions/upload-artifact@v4
+        with:
+          name: TomatoTimer-Windows
+          path: build/TomatoTimerSetup.exe
+
+      - name: Add to the GitHub release
+        if: github.event_name == 'release'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.release.tag_name }}
+          files: build/TomatoTimerSetup.exe

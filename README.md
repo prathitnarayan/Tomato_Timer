@@ -12,6 +12,7 @@
 <p align="center">
   <a href="../../releases/latest/download/TomatoTimer.dmg"><b>⬇ Download for macOS</b></a>
   &nbsp;·&nbsp;
+  <a href="../../releases/latest/download/TomatoTimerSetup.exe"><b>⬇ Download for Windows</b></a>
 </p>
 
 <p align="center">
@@ -35,6 +36,8 @@
 - **Shortcuts.** <kbd>⌥ ⇧ P</kbd> start or pause from any app. <kbd>⌥ ⇧ T</kbd> switch between widget and full timer.
 
 ## Install
+
+On Windows, see [windows/README.md](windows/README.md). On a Mac:
 
 1. [Download `TomatoTimer.dmg`](../../releases/latest/download/TomatoTimer.dmg).
 2. Open it and drag **Tomato Timer** into **Applications**.
@@ -97,6 +100,8 @@ open "build/Tomato Timer.app"
 | `scripts/build.sh` | Compiles for Apple Silicon and Intel, makes the app bundle, signs it. |
 | `scripts/package.sh` | Makes the `.dmg`, `.zip` and checksums. |
 | `.github/workflows/release.yml` | Builds and publishes a release on GitHub's Macs. |
+| `windows/` | The Windows app. It uses the same `index.html` and `bridge.js`. |
+| `.github/workflows/release-windows.yml` | Builds the Windows installer for the same release. |
 
 ### Making a release
 
