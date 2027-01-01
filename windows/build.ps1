@@ -5,7 +5,8 @@ $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
 $version = if ($env:VERSION) { $env:VERSION } else { (Get-Content ..\VERSION -Raw).Trim() }
 if ($version -notmatch '^\d+\.\d+\.\d+$') { throw "The version must look like 1.2.3, not '$version'" }
-(Get-Content Cargo.toml -Raw) -replace '(?m)^version = "[^"]+"', "version = `"$version`"" | Set-Content Cargo.toml -NoNewline
+# Only the first "version" line is the app's own. The later one belongs to a library.
+([regex]'(?m)^version = "[^"]+"').Replace((Get-Content Cargo.toml -Raw), "version = `"$version`"", 1) | Set-Content Cargo.toml -NoNewline
 
 $env:RUSTFLAGS = '-C target-feature=+crt-static' # one exe, nothing else to install
 cargo test
